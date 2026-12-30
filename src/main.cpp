@@ -2,9 +2,12 @@
 #include "map.hpp"
 
 int main() {
-  Map map(15, 25);
-
-  map.printMap();
-
+  try {
+    Map map(15, 25);
+    map.printMap();
+  }
+  catch (const std::invalid_argument& e) {
+    std::cout << e.what();
+  }  
   return 0;
 }
