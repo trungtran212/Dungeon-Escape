@@ -22,14 +22,15 @@ void Map::printMap() const {
 }
 
 bool Map::checkPosition(const Position& pos) const{
-  if (pos.x < 0 || pos.x > width_ || pos.y < 0 || pos.y > height_) {
-    return false;
-  }
-  return true;
+  return pos.x >= 0 && pos.x < width_ && pos.y >=0 && pos.y < height_;
+}
+
+bool Map::isWalkable(const Position& pos) {
+  return checkPosition(pos) && map_[pos.y][pos.x] != '#';
 }
 
 void Map::changeValue(const Position& pos, const Type& type) {
-  if (!checkPosition(pos)) {
+  if (!isWalkable(pos)) {
     return;
   }
   if (type == Type::Player) {
@@ -40,35 +41,14 @@ void Map::changeValue(const Position& pos, const Type& type) {
     map_[pos.y][pos.x] = 'E';
   } else if (type == Type::Empty) {
     map_[pos.y][pos.x] = '.';
+  } else if (type == Type::Wall) {
+    map_[pos.y][pos.x] = '#';
   }
 }
 
-void Map::addWall() {
-  map_[2][3] = '#';
-  map_[2][4] = '#';
-  map_[2][5] = '#';
-
-  map_[2][18] = '#';
-  map_[2][19] = '#';
-  map_[2][20] = '#';
-  
-  map_[5][11] = '#';
-  map_[5][12] = '#';
-  map_[5][13] = '#';
-
-  map_[7][3] = '#';
-  map_[7][4] = '#';
-  map_[7][5] = '#';
-
-  map_[9][11] = '#';
-  map_[9][12] = '#';
-  map_[9][13] = '#';
-
-  map_[12][18] = '#';
-  map_[12][19] = '#';
-  map_[12][20] = '#';
-
-  map_[12][3] = '#';
-  map_[12][4] = '#';
-  map_[12][5] = '#';
+void Map::addWall(int x, int y) {
+  Position pos;
+  pos.x = x;
+  pos.y = y;
+  changeValue(pos, Type::Wall);
 }

@@ -31,8 +31,9 @@ public:
       initializeMap();
     }
   
-  void addWall();
+  void addWall(int x, int y);
   bool checkPosition(const Position& pos) const;
   void printMap() const;
   void changeValue(const Position& pos, const Type& type);
+  bool isWalkable(const Position& pos);
 };
